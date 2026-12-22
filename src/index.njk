@@ -5,67 +5,68 @@ layout: layouts/base.njk
 <section class="hero">
   <div class="wrap hero-grid">
     <div>
-      <p class="kicker">Bharatanatyam · Mohiniyattam</p>
-      <h1>{{ site.name }}<br><span style="font-size:.55em;font-weight:400">a friend to dance</span></h1>
-      <p class="lead">{{ site.dancer }} is a dancer trained in Bharatanatyam and Mohiniyattam, performing professionally with {{ site.school.name }}. Nrityasakhi shares her work and opens the door to these art forms for students who could not otherwise afford to learn.</p>
+      <p class="kicker">Bharatanatyam · Mohiniyattam · India &amp; USA</p>
+      <h1>{{ site.name }}<br><span class="hero-sub">two friends, one dance</span></h1>
+      <p class="lead"><i>Nritya</i> is dance, <i>Sakhi</i> is friend. Nrityasakhi is the shared stage of <b>Pritam Raut</b>, in the United States, and <b>Anupa Vasudevan</b>, in India: classical dancers trained together at {{ site.school.name }}, Mumbai. They perform, and they raise funds to put on shows in India and the US for artists who don’t have a stage of their own.</p>
       <div class="btns">
         <a class="btn" href="/performances/">See performances</a>
-        <a class="btn ghost" href="/support/">Support a student</a>
+        <a class="btn ghost" href="/mission/">Our mission</a>
       </div>
     </div>
-    <div class="photo"><span>[Hero photo: a performance portrait, ideally in costume, 4:5]</span></div>
+    <figure class="hero-photo"><img src="/images/duo-pose.jpg" alt="Anupa Vasudevan and Pritam Raut in a Bharatanatyam pose together"></figure>
   </div>
 </section>
 <div class="border-motif"></div>
 
-<section>
-  <div class="wrap">
-    <p class="kicker">What Nrityasakhi does</p>
-    <h2>Perform. Teach. Share.</h2>
-    <div class="grid">
-      <div class="card pillar"><div class="icon">❋</div><h3>Performance</h3><p>Bharatanatyam and Mohiniyattam on stage, in India and the US, with {{ site.school.name }} and as a soloist.</p><a href="/performances/">Performances →</a></div>
-      <div class="card pillar"><div class="icon">✦</div><h3>Scholarships</h3><p>Help for students who cannot afford dance or arts lessons: fees, costumes and travel to performances.</p><a href="/scholarships/">Scholarships →</a></div>
-      <div class="card pillar"><div class="icon">❖</div><h3>Community</h3><p>Workshops, lecture-demonstrations and shows that bring Indian classical dance and other art forms to audiences in the US.</p><a href="/foundation/">The foundation →</a></div>
-    </div>
-  </div>
-</section>
-
+{% if next %}
 <section class="alt">
   <div class="wrap two">
     <div>
       <p class="kicker">Next on stage</p>
-      {% if next %}
-        <h2>{{ next.title }}</h2>
-        <p><b>{{ next.date | longDate }}</b> · {{ next.venue }}, {{ next.city }}</p>
-        <p>{{ next.form }}{% if next.organizer %} · presented by {{ next.organizer }}{% endif %}</p>
-        {% if next.sample %}<p><span class="tag sample">Sample entry</span></p>{% endif %}
-      {% else %}
-        <h2>New dates coming soon</h2>
-        <p>Follow along or get in touch to invite a performance.</p>
-      {% endif %}
-      <div class="btns"><a class="btn" href="/performances/">All performances</a><a class="btn ghost" href="/contact/">Invite a performance</a></div>
+      <h2>{{ next.title }}</h2>
+      <p class="big"><b>{{ next.date | longDate }}{% if next.time %} · {{ next.time }}{% endif %}</b></p>
+      <p>{{ next.venue }}, {{ next.city }}</p>
+      <p class="soft">{% if next.organizer %}Presented by {{ next.organizer }}. {% endif %}{{ next.role }}</p>
+      <div class="btns"><a class="btn" href="/performances/">Details and programme</a></div>
     </div>
-    <div class="photo light"><span>[Photo from a recent performance]</span></div>
+    <figure class="photo-frame"><img src="/images/duo-together.jpg" alt="Pritam Raut and Anupa Vasudevan in costume, side by side"></figure>
   </div>
 </section>
+{% endif %}
 
 <section>
-  <div class="wrap two">
-    <div class="photo light"><span>[Portrait: {{ site.dancer }}]</span></div>
-    <div>
-      <p class="kicker">About the dancer</p>
-      <h2>Rooted in tradition, still learning</h2>
-      <p><span class="ph">[Two or three sentences in her own words: when she started dancing, her training under her guru at {{ site.school.name }}, what Bharatanatyam and Mohiniyattam mean to her.]</span></p>
-      <p><a href="/about/">Read her story →</a></p>
+  <div class="wrap">
+    <p class="kicker">What Nrityasakhi does</p>
+    <h2>Perform. Create stages. Share.</h2>
+    <div class="grid">
+      <div class="card pillar"><div class="icon">❋</div><h3>Perform</h3><p>Pritam and Anupa keep learning and performing Indian classical dance, together and on their own, in India and the US.</p><a href="/performances/">Performances →</a></div>
+      <div class="card pillar"><div class="icon">✦</div><h3>Create stages</h3><p>Raise funds to organize shows in India and the US for talented artists who don’t have access to such a platform.</p><a href="/mission/">Our mission →</a></div>
+      <div class="card pillar"><div class="icon">❖</div><h3>Share</h3><p>Bring classical dance and other Indian art forms to new audiences, from Mumbai to communities across the US.</p><a href="/artists/">For artists →</a></div>
     </div>
   </div>
 </section>
 
 <section class="alt">
+  <div class="wrap">
+    <p class="kicker">The dancers</p>
+    <h2>Two cities, one friendship</h2>
+    <div class="duo">
+      {% for d in site.dancers %}
+      <a class="person" href="/about/#{{ d.id }}">
+        <img src="{{ d.photo }}" alt="{{ d.photoAlt }}">
+        <div><h3>{{ d.name }}</h3><p class="soft">{{ d.forms }}<br>Based in {{ d.base }}</p></div>
+      </a>
+      {% endfor %}
+    </div>
+    <p style="margin-top:20px"><span class="ph">[One line about the friendship and the dream to dance together.]</span></p>
+  </div>
+</section>
+
+<section>
   <div class="wrap narrow" style="text-align:center">
-    <p class="kicker">Help a student dance</p>
-    <h2>Talent shouldn’t depend on money</h2>
-    <p>Years of training, costumes, music and travel add up. Nrityasakhi helps committed students keep learning. <span class="ph">[Add a real goal, e.g. “This year we aim to support N students.”]</span></p>
-    <div class="btns" style="justify-content:center"><a class="btn" href="/support/">Ways to help</a><a class="btn ghost" href="/scholarships/">Apply for a scholarship</a></div>
+    <p class="kicker">Help build a stage</p>
+    <h2>Every artist deserves an audience</h2>
+    <p>Halls, sound, lights, musicians and travel cost money that many gifted artists don’t have. Your support helps Nrityasakhi put them on stage. <span class="ph">[Add a real goal, e.g. “Our first showcase in 2027 will feature N artists.”]</span></p>
+    <div class="btns" style="justify-content:center"><a class="btn" href="/support/">Ways to help</a><a class="btn ghost" href="/artists/">I’m an artist</a></div>
   </div>
 </section>

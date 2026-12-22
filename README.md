@@ -1,8 +1,8 @@
 # Nrityasakhi website
 
-Website for Nrityasakhi (*Nritya*, dance + *Sakhi*, friend): a Bharatanatyam and
-Mohiniyattam dancer's work and performances, and a nonprofit that promotes the arts
-and helps students who can't afford to learn. Plan and open decisions: [docs/PLAN.md](docs/PLAN.md).
+Website for Nrityasakhi (*Nritya*, dance + *Sakhi*, friend): the shared platform of
+Bharatanatyam dancers Pritam Raut (US) and Anupa Vasudevan (India): their performances,
+and raising funds to stage events in India and the US for artists without a platform. Plan and open decisions: [docs/PLAN.md](docs/PLAN.md).
 
 ## Run it
 
@@ -16,7 +16,7 @@ npm run build   # writes _site/
 
 | Path | What |
 |---|---|
-| `src/_data/site.json` | Name, tagline, dancer's name, email, school, navigation, `launched` flag |
+| `src/_data/site.json` | Name, tagline, the two dancers (name, base, forms, photos), gurus, school, email, navigation, `launched` flag |
 | `src/_data/performances.json` | Performances; dates as `YYYY-MM-DD` (empty = to be announced). Upcoming and past are sorted automatically. |
 | `src/*.njk` | One file per page |
 | `src/_includes/layouts/base.njk` | Header, footer, draft bar |
@@ -29,7 +29,8 @@ Add an entry to `src/_data/performances.json`:
 
 ```json
 { "title": "…", "date": "2027-03-14", "city": "Edison, NJ", "venue": "…",
-  "form": "Mohiniyattam", "organizer": "…", "link": "https://…" }
+  "time": "6:30 PM", "form": "Mohiniyattam", "organizer": "…", "link": "https://…",
+  "program": ["Pushpanjali", "…"] }
 ```
 
 ## Going live

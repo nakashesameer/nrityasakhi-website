@@ -1,18 +1,32 @@
 {
     "name": "Nrityasakhi",
     "meaning": "Nritya (dance) + Sakhi (friend)",
-    "tagline": "A friend to dance",
-    "dancer": "[Dancer's name]",
+    "tagline": "Two friends, one dance",
     "email": "[contact email]",
     "url": "https://[your-domain]",
     "launched": false,
+    "dancers": [
+        {
+            "id": "pritam", "name": "Pritam Raut", "base": "United States", "where": "[city], USA",
+            "forms": "Bharatanatyam · Mohiniyattam",
+            "photo": "/images/pritam-pose.jpg", "portrait": "/images/pritam-portrait.jpg",
+            "photoAlt": "Pritam Raut in a seated Bharatanatyam pose, in a purple and gold costume"
+        },
+        {
+            "id": "anupa", "name": "Anupa Vasudevan", "base": "India", "where": "[city], India",
+            "forms": "Bharatanatyam · [other forms]",
+            "photo": "/images/anupa-pose.jpg", "portrait": "/images/anupa-portrait.jpg",
+            "photoAlt": "Anupa Vasudevan in a Bharatanatyam pose, in a pink and orange costume"
+        }
+    ],
     "school": { "name": "Upaasana Akademy of Fine Arts", "url": "https://www.upaasana.com", "city": "Mumbai" },
+    "gurus": "Guru Smt. Jayashree Nair & Smt. Sujatha Nair",
     "nav": [
         { "label": "About", "url": "/about/" },
         { "label": "Performances", "url": "/performances/" },
         { "label": "Gallery", "url": "/gallery/" },
-        { "label": "Foundation", "url": "/foundation/" },
-        { "label": "Scholarships", "url": "/scholarships/" },
+        { "label": "Mission", "url": "/mission/" },
+        { "label": "For artists", "url": "/artists/" },
         { "label": "Contact", "url": "/contact/" }
     ],
     "social": []

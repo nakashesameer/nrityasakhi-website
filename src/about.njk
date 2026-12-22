@@ -4,44 +4,60 @@ title: About
 permalink: /about/
 ---
 <section>
+  <div class="wrap narrow">
+    <p class="kicker">About</p>
+    <h1>Nrityasakhi</h1>
+    <p class="lead"><i>Nritya</i> means dance and <i>Sakhi</i> means friend. Nrityasakhi brings together two friends who learned Bharatanatyam side by side and now dance from two countries: Pritam Raut in the United States and Anupa Vasudevan in India.</p>
+    <p><span class="ph">[Their story in their own words: how they met at Upaasana, years of training together, the move to different countries, and the dream to keep dancing together and open doors for other artists.]</span></p>
+  </div>
+</section>
+
+{% for d in site.dancers %}
+<section class="{% if loop.index0 % 2 == 0 %}alt{% endif %}" id="{{ d.id }}">
   <div class="wrap two">
+    <figure class="photo-frame"><img src="{{ d.photo }}" alt="{{ d.photoAlt }}"></figure>
     <div>
-      <p class="kicker">About</p>
-      <h1>{{ site.dancer }}</h1>
-      <p><span class="ph">[Her story, written by her or the family: where she grew up, when she began dancing, her guru(s), milestones such as arangetram or debut, notable performances, and what she hopes to do next.]</span></p>
-      <h3>Training</h3>
-      <ul>
-        <li>Bharatanatyam and Mohiniyattam at <a href="{{ site.school.url }}" rel="noopener">{{ site.school.name }}</a>, {{ site.school.city }} <span class="ph">[years, guru’s name as she wishes it written]</span></li>
-        <li><span class="ph">[Other training, certifications, workshops]</span></li>
-      </ul>
-      <h3>Performing</h3>
-      <p><span class="ph">[Professional performances in India with the school’s productions; venues and festivals she’d like listed.]</span></p>
+      <p class="kicker">Based in {{ d.base }}</p>
+      <h2>{{ d.name }}</h2>
+      <p class="soft">{{ d.forms }} · {{ d.where }}</p>
+      <p><span class="ph">[Detailed profile: when she began dancing, training under {{ site.gurus }}, arangetram, notable performances, teaching, other arts.]</span></p>
     </div>
-    <div class="photo light" style="aspect-ratio:4/5"><span>[Portrait photo]</span></div>
+  </div>
+</section>
+{% endfor %}
+
+<section>
+  <div class="wrap">
+    <p class="kicker">Their gurus</p>
+    <h2>Trained at {{ site.school.name }}</h2>
+    <div class="grid">
+      <div class="card">
+        <h3>Guru Smt. Jayashree Nair</h3>
+        <p>Founder of {{ site.school.name }}. A dancer, choreographer and teacher of classical dance for more than five decades, trained in Bharatanatyam, Mohiniyattam and Kathakali.</p>
+      </div>
+      <div class="card">
+        <h3>Smt. Sujatha Nair</h3>
+        <p>Jayashree Nair’s daughter and disciple, and a director of Upaasana, with more than three decades of performing and teaching Bharatanatyam, Mohiniyattam and Odissi. Also a trained Carnatic vocalist.</p>
+      </div>
+    </div>
+    <p style="margin-top:16px"><a href="{{ site.school.url }}" rel="noopener">Visit Upaasana’s website →</a> <span class="ph">[Ask Upaasana to review this section before launch.]</span></p>
   </div>
 </section>
 
 <section class="alt" id="dance-forms">
   <div class="wrap">
     <p class="kicker">The art forms</p>
-    <h2>Two classical traditions</h2>
+    <h2>Classical traditions</h2>
     <div class="grid">
       <div class="card">
         <h3>Bharatanatyam</h3>
-        <p>One of India’s oldest classical dance forms, from Tamil Nadu in the south. It is known for crisp geometric lines, the deep half-seated stance (<i>araimandi</i>), precise rhythmic footwork, and expressive storytelling through hand gestures (<i>mudras</i>) and facial expression (<i>abhinaya</i>).</p>
+        <p>One of India’s oldest classical dance forms, from Tamil Nadu. It is known for crisp geometric lines, the deep half-seated stance (<i>araimandi</i>), precise rhythmic footwork, and storytelling through hand gestures (<i>mudras</i>) and expression (<i>abhinaya</i>).</p>
       </div>
       <div class="card">
         <h3>Mohiniyattam</h3>
-        <p>The classical dance of Kerala, whose name is often explained as “the dance of the enchantress.” It is graceful and flowing, with gentle swaying movements, and is traditionally performed in a white and gold costume.</p>
+        <p>The classical dance of Kerala, often explained as “the dance of the enchantress.” It is graceful and flowing, with gentle swaying movements, and is traditionally performed in a white and gold costume.</p>
       </div>
     </div>
-    <p class="soft small" style="margin-top:16px"><span class="ph">[She may want to rewrite these descriptions in her own words.]</span></p>
-  </div>
-</section>
-
-<section>
-  <div class="wrap narrow">
-    <h2>Why “Nrityasakhi”?</h2>
-    <p><i>Nritya</i> means dance and <i>Sakhi</i> means friend. <span class="ph">[A line on why she chose the name: dance as a lifelong companion, and being a friend to others who want to learn.]</span></p>
+    <p class="soft small" style="margin-top:16px"><span class="ph">[Pritam and Anupa may want to rewrite these in their own words.]</span></p>
   </div>
 </section>

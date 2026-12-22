@@ -5,3 +5,6 @@
 node_modules/
 _site/
 .env
+
+# Source material (drafts, contact details): kept local, never published
+docs/*.pdf

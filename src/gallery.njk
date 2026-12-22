@@ -3,15 +3,23 @@ layout: layouts/base.njk
 title: Gallery
 permalink: /gallery/
 ---
+{% set photos = [
+  ["duo-pose.jpg", "Anupa and Pritam in a Bharatanatyam pose together"],
+  ["duo-together.jpg", "Pritam and Anupa side by side in costume"],
+  ["pritam-pose.jpg", "Pritam Raut, seated pose"],
+  ["anupa-pose.jpg", "Anupa Vasudevan, seated pose"],
+  ["pritam-portrait.jpg", "Pritam Raut, portrait"],
+  ["anupa-portrait.jpg", "Anupa Vasudevan, portrait"]
+] %}
 <section>
   <div class="wrap">
     <p class="kicker">Gallery</p>
     <h1>Photos and video</h1>
-    <p class="soft">Photos from performances and rehearsals. Videos will be embedded from YouTube or Vimeo, not stored on this site.</p>
-    <div class="grid">
-      {% for i in range(0, 6) %}<div class="photo light"><span>[Photo {{ i + 1 }}: caption, event, year, photographer credit]</span></div>{% endfor %}
+    <p class="soft">Photos from the 2027 invitation shoot. <span class="ph">[Photographer credit. Replace with full-resolution originals.]</span></p>
+    <div class="gallery">
+      {% for p in photos %}<figure><img src="/images/{{ p[0] }}" alt="{{ p[1] }}" loading="lazy"><figcaption>{{ p[1] }}</figcaption></figure>{% endfor %}
     </div>
     <h2 style="margin-top:44px">Video</h2>
-    <div class="photo light" style="aspect-ratio:16/9"><span>[Featured performance video]</span></div>
+    <div class="photo light" style="aspect-ratio:16/9"><span>[Featured performance video, embedded from YouTube or Vimeo]</span></div>
   </div>
 </section>
