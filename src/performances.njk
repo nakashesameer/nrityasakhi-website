@@ -1,0 +1,33 @@
+---
+layout: layouts/base.njk
+title: Performances
+permalink: /performances/
+---
+{% macro event(p) %}
+<article class="event">
+  <div class="when">{{ p.date | longDate }}</div>
+  <div>
+    <h3>{{ p.title }}</h3>
+    <p>{% if p.form %}<span class="tag">{{ p.form }}</span>{% endif %}{% if p.sample %}<span class="tag sample">Sample</span>{% endif %}</p>
+    <p>{{ p.venue }}{% if p.city %}, {{ p.city }}{% endif %}{% if p.organizer %} · presented by {{ p.organizer }}{% endif %}</p>
+    {% if p.role %}<p class="soft">{{ p.role }}</p>{% endif %}
+    {% if p.link %}<p><a href="{{ p.link }}" rel="noopener">Details and tickets →</a></p>{% endif %}
+  </div>
+</article>
+{% endmacro %}
+<section>
+  <div class="wrap narrow">
+    <p class="kicker">On stage</p>
+    <h1>Performances</h1>
+    <h2>Upcoming</h2>
+    {% set up = performances | upcoming %}
+    {% for p in up %}{{ event(p) }}{% else %}<p class="soft">No dates announced yet. Check back soon.</p>{% endfor %}
+
+    {% set past = performances | past %}
+    {% if past.length %}<h2 style="margin-top:40px">Past performances</h2>{% for p in past %}{{ event(p) }}{% endfor %}{% endif %}
+
+    <div class="notice" style="margin-top:36px">
+      <b>Invite a performance.</b> Available for cultural festivals, temples, schools, universities and community events. <a href="/contact/">Get in touch</a>.
+    </div>
+  </div>
+</section>

@@ -1,0 +1,19 @@
+{
+    "name": "Nrityasakhi",
+    "meaning": "Nritya (dance) + Sakhi (friend)",
+    "tagline": "A friend to dance",
+    "dancer": "[Dancer's name]",
+    "email": "[contact email]",
+    "url": "https://[your-domain]",
+    "launched": false,
+    "school": { "name": "Upaasana Akademy of Fine Arts", "url": "https://www.upaasana.com", "city": "Mumbai" },
+    "nav": [
+        { "label": "About", "url": "/about/" },
+        { "label": "Performances", "url": "/performances/" },
+        { "label": "Gallery", "url": "/gallery/" },
+        { "label": "Foundation", "url": "/foundation/" },
+        { "label": "Scholarships", "url": "/scholarships/" },
+        { "label": "Contact", "url": "/contact/" }
+    ],
+    "social": []
+}

@@ -1,0 +1,17 @@
+---
+layout: layouts/base.njk
+title: Gallery
+permalink: /gallery/
+---
+<section>
+  <div class="wrap">
+    <p class="kicker">Gallery</p>
+    <h1>Photos and video</h1>
+    <p class="soft">Photos from performances and rehearsals. Videos will be embedded from YouTube or Vimeo, not stored on this site.</p>
+    <div class="grid">
+      {% for i in range(0, 6) %}<div class="photo light"><span>[Photo {{ i + 1 }}: caption, event, year, photographer credit]</span></div>{% endfor %}
+    </div>
+    <h2 style="margin-top:44px">Video</h2>
+    <div class="photo light" style="aspect-ratio:16/9"><span>[Featured performance video]</span></div>
+  </div>
+</section>
