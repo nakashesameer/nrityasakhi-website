@@ -28,7 +28,14 @@ jobs:
       - run: npm ci
 
 
+      # Base path of the Pages site: "/nrityasakhi-website" on github.io, empty with a custom domain
+      - id: pages
+        if: github.event_name != 'pull_request'
+        uses: actions/configure-pages@v5
+
       - run: npm run build
+        env:
+          PATH_PREFIX: ${{ steps.pages.outputs.base_path }}/
 
       - if: github.event_name != 'pull_request'
         uses: actions/upload-pages-artifact@v4

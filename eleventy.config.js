@@ -1,4 +1,10 @@
+import { HtmlBasePlugin } from "@11ty/eleventy";
+
 export default function (eleventyConfig) {
+    // Root-relative links (/about/) get the Pages base path while the site is served from
+    // a subfolder (github.io/nrityasakhi-website/); with the custom domain it is just "/".
+    eleventyConfig.addPlugin(HtmlBasePlugin);
+
     eleventyConfig.addPassthroughCopy("src/css");
     eleventyConfig.addPassthroughCopy("src/images");
     eleventyConfig.addPassthroughCopy("src/CNAME");
@@ -16,6 +22,7 @@ export default function (eleventyConfig) {
 
     return {
         dir: { input: "src", output: "_site" },
+        pathPrefix: process.env.PATH_PREFIX || "/",
         templateFormats: ["njk"],
         htmlTemplateEngine: "njk",
     };
