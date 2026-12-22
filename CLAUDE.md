@@ -2,7 +2,8 @@
 
 Read README.md and docs/PLAN.md first.
 
-- Stack: Eleventy + Nunjucks, plain CSS, no runtime JavaScript or frameworks; deployed
+- Stack: Eleventy + Nunjucks, plain CSS, no runtime JavaScript or frameworks (the only
+  exception is the draft-only review bar, gone once `site.launched` is true); deployed
   to GitHub Pages by `.github/workflows/deploy.yml` on push to `main`.
 - `main` is live once Pages is on. Branch, push, open a PR; ask before pushing or merging.
   Run `npm run build` before committing; it must succeed. Never commit `_site/`.

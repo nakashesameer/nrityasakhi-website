@@ -1,0 +1,22 @@
+/* Colour themes for review. Each sets the same variables; the default (Maroon) also
+   lives in :root so the site works without a theme attribute. */
+:root,[data-theme=maroon]{
+  --primary:#7a1f2b;--primary-2:#5a1420;--heading:#5a1420;--gold:#c9973a;--gold-2:#e8c36a;
+  --paper:#fbf6ee;--alt:#f4ead9;--line:#e7dccb;--foot:#2b1d16;
+  --hero-a:#8f2a37;--hero-b:#5a1420;--hero-c:#3a0c14;
+}
+[data-theme=green]{
+  --primary:#2f6b4f;--primary-2:#1f4a37;--heading:#1f4a37;--gold:#c9973a;--gold-2:#e8c36a;
+  --paper:#f7f6ef;--alt:#e7eee2;--line:#dbe3d4;--foot:#14241c;
+  --hero-a:#3f7d5f;--hero-b:#1f4a37;--hero-c:#0f2a1e;
+}
+[data-theme=rust]{
+  --primary:#a3482a;--primary-2:#7a3219;--heading:#7a3219;--gold:#d39b3a;--gold-2:#f0c870;
+  --paper:#fcf6ef;--alt:#f6e5d7;--line:#ecd9c8;--foot:#2e1a12;
+  --hero-a:#bb5a31;--hero-b:#7a3219;--hero-c:#46190a;
+}
+[data-theme=green-rust]{
+  --primary:#a3482a;--primary-2:#7a3219;--heading:#1f4a37;--gold:#d39b3a;--gold-2:#f0c870;
+  --paper:#f8f6ef;--alt:#e9eee2;--line:#dde3d3;--foot:#14241c;
+  --hero-a:#3f7d5f;--hero-b:#1f4a37;--hero-c:#0f2a1e;
+}

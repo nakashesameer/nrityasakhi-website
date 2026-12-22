@@ -23,6 +23,13 @@ npm run build   # writes _site/
 | `src/css/site.css` | All styles |
 | `src/images/` | Photos (add here) |
 
+## Review variations (draft only)
+
+A bar at the bottom of every page switches colour theme and layout. The choice is kept
+in the address, so a link like `/?theme=green&layout=editorial` opens that version.
+Themes are in `src/css/themes.css`, layouts in `src/css/layouts.css`; the defaults are
+`theme` and `layout` in `site.json`.
+
 ## Add a performance
 
 Add an entry to `src/_data/performances.json`:
@@ -37,4 +44,5 @@ Add an entry to `src/_data/performances.json`:
 
 1. Replace the placeholders (yellow `[brackets]`).
 2. Add `src/CNAME` with the domain and point DNS at GitHub Pages.
-3. Set `"launched": true` in `site.json`. This removes the draft bar and `noindex`.
+3. Set the chosen `theme` and `layout` in `site.json`.
+4. Set `"launched": true`. This removes the draft bar, the review bar and `noindex`.

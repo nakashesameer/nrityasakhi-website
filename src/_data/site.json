@@ -5,29 +5,99 @@
     "email": "[contact email]",
     "url": "https://[your-domain]",
     "launched": false,
+    "theme": "maroon",
+    "layout": "classic",
+    "review": {
+        "themes": [
+            [
+                "maroon",
+                "Maroon",
+                "#7a1f2b"
+            ],
+            [
+                "green",
+                "Green",
+                "#2f6b4f"
+            ],
+            [
+                "rust",
+                "Rust",
+                "#a3482a"
+            ],
+            [
+                "green-rust",
+                "Green + Rust",
+                "linear-gradient(135deg,#2f6b4f 50%,#a3482a 50%)"
+            ]
+        ],
+        "layouts": [
+            [
+                "classic",
+                "Classic"
+            ],
+            [
+                "spotlight",
+                "Spotlight"
+            ],
+            [
+                "editorial",
+                "Editorial"
+            ]
+        ]
+    },
     "dancers": [
         {
-            "id": "pritam", "name": "Pritam Raut", "base": "United States", "where": "[city], USA",
+            "id": "pritam",
+            "name": "Pritam Raut",
+            "base": "United States",
+            "where": "[city], USA",
             "forms": "Bharatanatyam · Mohiniyattam",
-            "photo": "/images/pritam-pose.jpg", "portrait": "/images/pritam-portrait.jpg",
+            "photo": "/images/pritam-pose.jpg",
+            "portrait": "/images/pritam-portrait.jpg",
             "photoAlt": "Pritam Raut in a seated Bharatanatyam pose, in a purple and gold costume"
         },
         {
-            "id": "anupa", "name": "Anupa Vasudevan", "base": "India", "where": "[city], India",
+            "id": "anupa",
+            "name": "Anupa Vasudevan",
+            "base": "India",
+            "where": "[city], India",
             "forms": "Bharatanatyam · [other forms]",
-            "photo": "/images/anupa-pose.jpg", "portrait": "/images/anupa-portrait.jpg",
+            "photo": "/images/anupa-pose.jpg",
+            "portrait": "/images/anupa-portrait.jpg",
             "photoAlt": "Anupa Vasudevan in a Bharatanatyam pose, in a pink and orange costume"
         }
     ],
-    "school": { "name": "Upaasana Akademy of Fine Arts", "url": "https://www.upaasana.com", "city": "Mumbai" },
+    "school": {
+        "name": "Upaasana Akademy of Fine Arts",
+        "url": "https://www.upaasana.com",
+        "city": "Mumbai"
+    },
     "gurus": "Guru Smt. Jayashree Nair & Smt. Sujatha Nair",
     "nav": [
-        { "label": "About", "url": "/about/" },
-        { "label": "Performances", "url": "/performances/" },
-        { "label": "Gallery", "url": "/gallery/" },
-        { "label": "Mission", "url": "/mission/" },
-        { "label": "For artists", "url": "/artists/" },
-        { "label": "Contact", "url": "/contact/" }
+        {
+            "label": "About",
+            "url": "/about/"
+        },
+        {
+            "label": "Performances",
+            "url": "/performances/"
+        },
+        {
+            "label": "Gallery",
+            "url": "/gallery/"
+        },
+        {
+            "label": "Mission",
+            "url": "/mission/"
+        },
+        {
+            "label": "For artists",
+            "url": "/artists/"
+        },
+        {
+            "label": "Contact",
+            "url": "/contact/"
+        }
     ],
     "social": []
 }

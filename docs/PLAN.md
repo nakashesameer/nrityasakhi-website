@@ -33,19 +33,31 @@ Site map: Home · About · Performances · Gallery · Mission · For artists · 
   them with the photographer's originals. The invitation PDF stays local
   (`docs/*.pdf` is git-ignored): it is a draft and carries the school's phone numbers.
 
+- 2026-12-22: review variations for Pritam and Anupa. A review bar (draft only)
+  switches between 4 colour themes (Maroon, Green, Rust, Green + Rust) and 3 layouts
+  (Classic, Spotlight, Editorial). Each choice is in the link (`?theme=…&layout=…`),
+  so feedback can point at an exact version. Spotlight stretches the banner photo
+  full width, so it needs a sharp landscape original to look its best.
+
 ## Decisions made
 
 1. **Same stack as the CRR Arts site:** Eleventy (Nunjucks), plain CSS, no runtime
    JavaScript, GitHub Pages deployed by GitHub Actions, custom domain via `src/CNAME`.
 2. **No third-party requests:** no web fonts, analytics or embeds yet. Videos will be
    embedded from YouTube or Vimeo, not stored in the repo.
-3. **Nothing invented:** her biography, performances, numbers and the nonprofit's
-   legal status are written by the family; the site shows placeholders until then.
-   The dance-form descriptions are general and she may rewrite them.
+3. **Nothing invented:** their biographies, performances, numbers and the nonprofit's
+   legal status come from Pritam and Anupa; the site shows placeholders until then.
+   The dance-form descriptions are general and they may rewrite them.
 4. **No legal claims before they're true:** no "501(c)(3)", "tax-deductible" or
    donate button until the structure below is decided and in place.
+5. **Review bar is draft-only JavaScript:** a small inline script, rendered only while
+   `site.launched` is false. At launch, set the chosen `theme` and `layout` in
+   `site.json`; the script and bar disappear, and the site has no runtime JavaScript.
 
 ## Decisions to make (before launch)
+
+0. **Theme and layout:** Pritam and Anupa pick from the review bar; then set
+   `theme`/`layout` in `site.json` and delete the unused themes and layouts.
 
 1. **Their profiles and shared story** in their own words; Anupa's other dance forms;
    which cities to name.
