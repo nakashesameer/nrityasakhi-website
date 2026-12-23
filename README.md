@@ -12,6 +12,16 @@ npm run dev     # http://localhost:8080, rebuilds on save
 npm run build   # writes _site/
 ```
 
+## Live site and preview
+
+| Branch | Published at |
+|---|---|
+| `main` | <https://nakashesameer.github.io/nrityasakhi-website/> |
+| `pritam-work` | <https://nakashesameer.github.io/nrityasakhi-website/preview/> |
+
+Pushing to either branch republishes both. Try things out on `pritam-work`; open a pull
+request to `main` to make them live.
+
 ## Where things are
 
 | Path | What |

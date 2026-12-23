@@ -1,46 +1,74 @@
 name: Build and deploy
 
+# One Pages site, two versions: main at the root, the work branch under /preview/.
+# Every deploy builds both, because each deploy replaces the whole site.
+
 on:
   push:
-    branches: [main]
+    branches: [main, pritam-work]
   pull_request:
   workflow_dispatch:
 
 permissions:
   contents: read
 
-# One deploy at a time; never cancel a deploy that is already running
+# One deploy at a time, whichever branch it came from; never cancel a deploy that is
+# already running
 concurrency:
-  group: pages-${{ github.ref }}
+  group: ${{ github.event_name == 'pull_request' && format('pr-{0}', github.ref) || 'pages' }}
   cancel-in-progress: ${{ github.event_name == 'pull_request' }}
+
+env:
+  PREVIEW_BRANCH: pritam-work
 
 jobs:
   build:
     runs-on: ubuntu-latest
     steps:
+      # The live site: always main, except in a pull request, which builds its own code
       - uses: actions/checkout@v5
+        with:
+          ref: ${{ github.event_name == 'pull_request' && github.ref || 'main' }}
+          path: site
 
       - uses: actions/setup-node@v5
         with:
           node-version: 24
           cache: npm
-
-      - run: npm ci
-
+          cache-dependency-path: site/package-lock.json
 
       # Base path of the Pages site: "/nrityasakhi-website" on github.io, empty with a custom domain
       - id: pages
         if: github.event_name != 'pull_request'
         uses: actions/configure-pages@v5
 
-      - run: npm run build
+      - name: Build the live site
+        working-directory: site
+        run: npm ci && npm run build
         env:
           PATH_PREFIX: ${{ steps.pages.outputs.base_path }}/
+
+      # A broken or deleted preview must not stop main from publishing, so these steps
+      # only fail the run when it was started by the preview branch itself
+      - id: preview
+        continue-on-error: ${{ github.ref_name != 'pritam-work' }}
+        uses: actions/checkout@v5
+        with:
+          ref: ${{ env.PREVIEW_BRANCH }}
+          path: preview
+
+      - name: Build the preview
+        if: steps.preview.outcome == 'success'
+        continue-on-error: ${{ github.ref_name != 'pritam-work' }}
+        working-directory: preview
+        run: npm ci && npm run build && cp -r _site ../site/_site/preview
+        env:
+          PATH_PREFIX: ${{ steps.pages.outputs.base_path }}/preview/
 
       - if: github.event_name != 'pull_request'
         uses: actions/upload-pages-artifact@v4
         with:
-          path: _site
+          path: site/_site
 
   deploy:
     if: github.event_name != 'pull_request'
